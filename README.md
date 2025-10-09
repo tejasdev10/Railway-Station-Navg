@@ -91,14 +91,9 @@ cd Railway-Station-Navigation-System
 # 2. Install dependencies
 npm install
 
-# 3. (Optional) Setup environment variables
-# e.g. .env:
-#   RAILWAY_API_KEY=your_api_key
-#   DB_CONNECTION_STRING=your_database_url
-
-# 4. Run in dev mode
+# 3. Run in dev mode
 npm run dev
 
-# 5. Build & run (production mode)
+# 4. Build & run (production mode)
 npm run build
 npm start
