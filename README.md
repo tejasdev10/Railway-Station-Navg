@@ -1,6 +1,6 @@
 # Railway Station Navigation System
 
-A navigation system to help users find their way in complex railway stations — platforms, amenities, exits — with real-time train and station data.
+A smart indoor navigation system designed to help users find their way inside complex railway stations — from platforms to amenities — using QR-based positioning and real-time data.
 
 ---
 
@@ -22,27 +22,28 @@ A navigation system to help users find their way in complex railway stations —
 
 ## What it Is
 
-This project is a web application that provides:
+This project is a **QR-based railway station navigation system** that enables users to move efficiently within a station by scanning QR codes placed at checkpoints.  
 
-- Interactive indoor maps of railway stations  
-- Real-time navigation inside the station (e.g. “go to Platform 5 via corridor A”)  
-- Train schedule lookup (arrivals, departures, delays)  
-- Platform finder and route planner to amenities (restrooms, food stalls, exits)  
-- Search interface for station services  
+It provides:
+- Indoor navigation with shortest route computation using **A*** algorithm  
+- Real-time navigation updates after every QR scan  
+- Interactive 2D map rendering (3D under development)  
+- Platform and amenity search (restrooms, exits, stalls, etc.)  
 
-Goal: reduce travel stress inside large stations, especially for new users or those with tight transfers.
+**Goal:** To make navigation inside large railway stations intuitive, accurate, and accessible to everyone.
 
 ---
 
 ## Features
 
-- Indoor station maps with layered overlays (platforms, amenities)  
-- Turn-by-turn directions inside the station  
-- Live updates on train status  
-- Search bar for services/points of interest  
+- QR-based indoor navigation system  
+- Pathfinding using **A\*** algorithm  
+- Dynamic re-routing at each QR checkpoint  
+- Interactive 2D visualization (fully functional)  
+- 3D navigation system (under development)  
+- Modular backend for routing and data handling  
 - Mobile-friendly UI  
-- Modular: supports multiple stations  
-- Extensible mapping / navigation engine  
+- Extensible architecture for multiple stations  
 
 ---
 
@@ -50,31 +51,31 @@ Goal: reduce travel stress inside large stations, especially for new users or th
 
 | Layer | Technology / Library |
 |---|---|
-| Frontend | Next.js / React, Tailwind CSS, TypeScript, Flutter, Dart |
-| Backend / API | Node.js / Express (or similar) |
-| Real-time Data | WebSockets / Polling, external railway APIs |
+| Frontend | Flutter, Dart, React (for web version), Tailwind CSS |
+| Backend / API | Node.js, Express |
+| Algorithms | A* (A-star) Graph Search |
 | Database | PostgreSQL / MongoDB |
-| Mapping / Navigation | Mapbox / custom map engine / graph algorithms |
-| Deployment | Vercel / Heroku / AWS / DigitalOcean |
-
+| Real-time Communication | REST APIs / WebSockets |
+| Deployment | Vercel|
 
 ---
 
 ## Architecture & Flow
 
-1. User picks a station from a list  
-2. Frontend fetches station layout + POI data  
-3. User searches for a place or platform  
-4. Routing engine computes optimal indoor path  
-5. Map + instructions show step-by-step navigation  
-6. Backend fetches train status / platform changes dynamically  
+Here’s how the navigation process works:
 
-You may separate modules:
+1. **User scans a QR code** placed at their current location inside the station.  
+2. The **QR code contains a unique ID** representing that position.  
+3. The **frontend sends this QR ID and destination** to the backend.  
+4. The **backend computes the shortest path** between the source and destination using the **A\*** algorithm on a graph representation of the station layout.  
+5. The backend **returns navigation data** (directions, route coordinates, distance, next checkpoints).  
+6. The **frontend renders this route** on a 2D map, showing step-by-step navigation.  
+7. As the user reaches the next QR checkpoint, the process repeats — ensuring accuracy and preventing drift.  
 
-- **Map Data Service**  
-- **Routing / Graph Service**  
-- **Train / Schedule Service**  
-- **Frontend UI / Map Renderer**
+### Current Status
+- ✅ **2D Navigation System** — Completed and functional  
+- 🚧 **3D AR Model Integration** — In progress (using Unity + AR SDKs)  
+- 🔜 **Full AR Navigation App** — Under development  
 
 ---
 
