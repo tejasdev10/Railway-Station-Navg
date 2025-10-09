@@ -50,14 +50,13 @@ Goal: reduce travel stress inside large stations, especially for new users or th
 
 | Layer | Technology / Library |
 |---|---|
-| Frontend | Next.js / React, Tailwind CSS, TypeScript |
+| Frontend | Next.js / React, Tailwind CSS, TypeScript, Flutter, Dart |
 | Backend / API | Node.js / Express (or similar) |
 | Real-time Data | WebSockets / Polling, external railway APIs |
-| Database | (Choose one) PostgreSQL / MongoDB / MySQL |
+| Database | PostgreSQL / MongoDB |
 | Mapping / Navigation | Mapbox / custom map engine / graph algorithms |
 | Deployment | Vercel / Heroku / AWS / DigitalOcean |
 
-(*Adjust above to match your actual implementation.*)
 
 ---
 
