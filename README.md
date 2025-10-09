@@ -1,74 +1,104 @@
-Railway Station Navigation System
-A comprehensive navigation system designed to help users navigate complex railway stations with ease. This project aims to provide real-time guidance and information to enhance the travel experience for railway passengers.
+# Railway Station Navigation System
 
-📜 Description
-The Railway Station Navigation System is a user-friendly application that offers detailed indoor maps of railway stations, real-time train schedules, and platform information. It helps users find their way to platforms, amenities, and exit points, reducing the stress and confusion often associated with large and unfamiliar stations. This project is ideal for daily commuters, occasional travelers, and tourists alike.
+A navigation system to help users find their way in complex railway stations — platforms, amenities, exits — with real-time train and station data.
 
-✨ Features
-Interactive Indoor Maps: Detailed and easy-to-read maps of railway stations.
+---
 
-Real-Time Navigation: Step-by-step directions to platforms, restrooms, food courts, and other important locations.
+## Table of Contents
 
-Train Schedule Information: Live updates on train arrivals, departures, and delays.
+- [What it Is](#what-it-is)  
+- [Features](#features)  
+- [Tech Stack](#tech-stack)  
+- [Architecture & Flow](#architecture--flow)  
+- [Setup / Installation](#setup--installation)  
+- [Usage](#usage)  
+- [Configuration](#configuration)  
+- [Contributing](#contributing)  
+- [Roadmap / Future Work](#roadmap--future-work)  
+- [License](#license)  
+- [Credits](#credits)
 
-Platform Finder: Quickly locate the correct platform for your train.
+---
 
-Search Functionality: Easily search for specific amenities or services within the station.
+## What it Is
 
-User-Friendly Interface: A clean and intuitive design for a seamless user experience.
+This project is a web application that provides:
 
-💻 Technologies Used
-Frontend: HTML, CSS, JavaScript (Potentially a framework like React or Angular)
+- Interactive indoor maps of railway stations  
+- Real-time navigation inside the station (e.g. “go to Platform 5 via corridor A”)  
+- Train schedule lookup (arrivals, departures, delays)  
+- Platform finder and route planner to amenities (restrooms, food stalls, exits)  
+- Search interface for station services  
 
-Backend: Node.js, Express.js (Or any other backend framework)
+Goal: reduce travel stress inside large stations, especially for new users or those with tight transfers.
 
-Database: MongoDB, PostgreSQL, or MySQL
+---
 
-Mapping and Navigation: A mapping library like Mapbox, or a custom solution.
+## Features
 
-APIs: Integration with railway data APIs for real-time information.
+- Indoor station maps with layered overlays (platforms, amenities)  
+- Turn-by-turn directions inside the station  
+- Live updates on train status  
+- Search bar for services/points of interest  
+- Mobile-friendly UI  
+- Modular: supports multiple stations  
+- Extensible mapping / navigation engine  
 
-🚀 Installation
-To get a local copy up and running, follow these simple steps:
+---
 
-Clone the repo
+## Tech Stack
 
-Bash
+| Layer | Technology / Library |
+|---|---|
+| Frontend | Next.js / React, Tailwind CSS, TypeScript |
+| Backend / API | Node.js / Express (or similar) |
+| Real-time Data | WebSockets / Polling, external railway APIs |
+| Database | (Choose one) PostgreSQL / MongoDB / MySQL |
+| Mapping / Navigation | Mapbox / custom map engine / graph algorithms |
+| Deployment | Vercel / Heroku / AWS / DigitalOcean |
 
+(*Adjust above to match your actual implementation.*)
+
+---
+
+## Architecture & Flow
+
+1. User picks a station from a list  
+2. Frontend fetches station layout + POI data  
+3. User searches for a place or platform  
+4. Routing engine computes optimal indoor path  
+5. Map + instructions show step-by-step navigation  
+6. Backend fetches train status / platform changes dynamically  
+
+You may separate modules:
+
+- **Map Data Service**  
+- **Routing / Graph Service**  
+- **Train / Schedule Service**  
+- **Frontend UI / Map Renderer**
+
+---
+
+## Setup / Installation
+
+Here’s how to run this project locally:
+
+```bash
+# 1. Clone the repo
 git clone https://github.com/nish13nt/Railway-Station-Navigation-System.git
-Navigate to the project directory
-
-Bash
-
 cd Railway-Station-Navigation-System
-Install NPM packages
 
-Bash
-
+# 2. Install dependencies
 npm install
-Start the application
 
-Bash
+# 3. (Optional) Setup environment variables
+# e.g. .env:
+#   RAILWAY_API_KEY=your_api_key
+#   DB_CONNECTION_STRING=your_database_url
 
+# 4. Run in dev mode
+npm run dev
+
+# 5. Build & run (production mode)
+npm run build
 npm start
-Usage
-Once the application is running, open your browser and navigate to http://localhost:3000 (or the appropriate port). You can then:
-
-Select a railway station to view its map.
-
-Search for your destination within the station.
-
-Follow the on-screen instructions to navigate.
-
-🤝 Contributing
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are greatly appreciated.
-
-Fork the Project
-
-Create your Feature Branch (git checkout -b feature/AmazingFeature)
-
-Commit your Changes (git commit -m 'Add some AmazingFeature')
-
-Push to the Branch (git push origin feature/AmazingFeature)
-
-Open a Pull Request
